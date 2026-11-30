@@ -14,7 +14,12 @@ void main() {
 
     final qr = find.byType(QrImageView);
     expect(qr, findsOneWidget);
-    expect(tester.widget<QrImageView>(qr).data, texto);
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is SelectableText && widget.data == texto,
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('recusa conteúdo com 201 caracteres', (tester) async {
