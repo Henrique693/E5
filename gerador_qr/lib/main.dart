@@ -52,6 +52,17 @@ class _GeradorQrPageState extends State<GeradorQrPage> {
       return;
     }
 
+    if (texto.length > 200) {
+      setState(() => _textoQr = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('O conteúdo deve ter no máximo 200 caracteres.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+
     setState(() => _textoQr = texto);
   }
 
