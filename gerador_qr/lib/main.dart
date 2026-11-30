@@ -14,9 +14,7 @@ class MeuApp extends StatelessWidget {
       title: 'Gerador de QR Code',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF3157A4),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3157A4)),
         useMaterial3: true,
         inputDecorationTheme: const InputDecorationTheme(
           border: OutlineInputBorder(),
@@ -46,6 +44,17 @@ class _GeradorQrPageState extends State<GeradorQrPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Digite um texto ou link para gerar o QR Code.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+
+    if (texto.length > 200) {
+      setState(() => _textoQr = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('O conteúdo deve ter no máximo 200 caracteres.'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -86,9 +95,8 @@ class _GeradorQrPageState extends State<GeradorQrPage> {
                   Text(
                     'Transforme textos e links em QR Codes',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(

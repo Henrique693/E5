@@ -26,12 +26,12 @@ jobs:
       - name: Baixar o código
         uses: actions/checkout@v4
 
-      - name: Configurar Flutter (canal stable)
+      - name: Configurar Flutter (versao 3.47.2)
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.2'
           channel: stable
           cache: true
-          cache-dependency-path: gerador_qr/pubspec.lock
 
       - name: Instalar dependências
         run: flutter pub get
